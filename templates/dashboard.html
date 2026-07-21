@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recommendation Engine Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #0f1115; color: #e6e6e6; }
+  header { padding: 20px 28px; border-bottom: 1px solid #262a33; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; color: #9aa1ac; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 24px; }
+  .card { background: #171a21; border: 1px solid #262a33; border-radius: 10px; padding: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 14px; color: #9aa1ac; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat { font-size: 30px; font-weight: 700; }
+  .stat-sub { color: #9aa1ac; font-size: 12px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #262a33; }
+  th { color: #9aa1ac; font-weight: 500; }
+  .strategy-tag { padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+  .s-collaborative { background: #1f3a5f; color: #7fb3ff; }
+  .s-content_based { background: #3a2d1f; color: #ffb37f; }
+  .s-popular_fallback { background: #2a2a2a; color: #bbb; }
+  button { background: #3a6df0; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #2f5cd6; }
+  .actions { padding: 0 28px 8px; display: flex; gap: 10px; }
+  #status { color: #9aa1ac; font-size: 12px; padding: 0 28px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Recommendation Engine — Day 9 BI Series</h1>
+  <p>Item-based collaborative filtering + content-based fallback, routed automatically per user by a strategy-selection layer.</p>
+</header>
+<div class="actions">
+  <button onclick="runIngest()">Re-ingest data</button>
+  <button onclick="runRecommend()">Run new scoring pass</button>
+</div>
+<div id="status"></div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Latest Run</h2>
+    <div class="stat" id="run-id">-</div>
+    <div class="stat-sub" id="run-meta">no runs yet</div>
+  </div>
+  <div class="card">
+    <h2>Precision@K (leave-one-out)</h2>
+    <div class="stat" id="precision">-</div>
+    <div class="stat-sub">Held-out purchase found in top-K recommendations</div>
+  </div>
+  <div class="card">
+    <h2>Catalog Coverage</h2>
+    <div class="stat" id="coverage">-</div>
+    <div class="stat-sub">Share of catalog that appears in any user's list</div>
+  </div>
+  <div class="card">
+    <h2>Intra-list Diversity</h2>
+    <div class="stat" id="diversity">-</div>
+    <div class="stat-sub">Avg. category variety within each user's list</div>
+  </div>
+
+  <div class="card" style="grid-column: span 2;">
+    <h2>Strategy Routing (this run)</h2>
+    <canvas id="strategyChart" height="160"></canvas>
+  </div>
+  <div class="card" style="grid-column: span 2;">
+    <h2>Metric Trend Across Runs</h2>
+    <canvas id="trendChart" height="160"></canvas>
+  </div>
+
+  <div class="card" style="grid-column: 1 / -1;">
+    <h2>Sample User Recommendations (latest run)</h2>
+    <table id="sample-table">
+      <thead><tr><th>User</th><th>Rank</th><th>Product</th><th>Score</th><th>Strategy</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  return res.json();
+}
+
+function setStatus(msg) { document.getElementById('status').textContent = msg; }
+
+let strategyChart, trendChart;
+
+async function loadReport() {
+  const data = await api('/api/report');
+  if (data.error) { setStatus('No runs yet — click "Run new scoring pass".'); return; }
+
+  document.getElementById('run-id').textContent = '#' + data.run.run_id;
+  document.getElementById('run-meta').textContent =
+    `${data.run.n_users} users · ${data.run.n_products} products · threshold=${data.run.cold_start_threshold}`;
+
+  const acc = data.metrics.accuracy || {};
+  document.getElementById('precision').textContent = ((acc.precision_at_k || 0) * 100).toFixed(1) + '%';
+  document.getElementById('coverage').textContent = ((data.metrics.coverage || 0) * 100).toFixed(1) + '%';
+  document.getElementById('diversity').textContent = ((data.metrics.diversity || 0) * 100).toFixed(1) + '%';
+
+  const dist = data.metrics.strategy_distribution || {};
+  const labels = Object.keys(dist);
+  const values = Object.values(dist);
+  if (strategyChart) strategyChart.destroy();
+  strategyChart = new Chart(document.getElementById('strategyChart'), {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data: values, backgroundColor: ['#7fb3ff', '#ffb37f', '#bbbbbb', '#7fffb3'] }] },
+    options: { plugins: { legend: { labels: { color: '#e6e6e6' } } } },
+  });
+
+  const tbody = document.querySelector('#sample-table tbody');
+  tbody.innerHTML = '';
+  Object.entries(data.sample_users).forEach(([uid, recs]) => {
+    recs.forEach((r, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${idx === 0 ? 'User ' + uid : ''}</td><td>${r.rank}</td><td>${r.name}</td>` +
+        `<td>${r.score}</td><td><span class="strategy-tag s-${r.strategy.split('+')[0]}">${r.strategy}</span></td>`;
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+async function loadHistory() {
+  const trend = await api('/api/history');
+  if (trendChart) trendChart.destroy();
+  trendChart = new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: trend.run_ids.map(id => 'run ' + id),
+      datasets: [
+        { label: 'Precision@K', data: trend.precision_at_k, borderColor: '#7fb3ff', tension: 0.3 },
+        { label: 'Coverage', data: trend.coverage, borderColor: '#ffb37f', tension: 0.3 },
+        { label: 'Diversity', data: trend.diversity, borderColor: '#7fffb3', tension: 0.3 },
+      ],
+    },
+    options: {
+      scales: { x: { ticks: { color: '#9aa1ac' } }, y: { ticks: { color: '#9aa1ac' }, min: 0, max: 1 } },
+      plugins: { legend: { labels: { color: '#e6e6e6' } } },
+    },
+  });
+}
+
+async function runIngest() {
+  setStatus('Ingesting...');
+  await api('/api/ingest', { method: 'POST' });
+  setStatus('Ingested. Now run a scoring pass.');
+}
+
+async function runRecommend() {
+  setStatus('Running strategy selection + scoring + evaluation...');
+  await api('/api/recommend', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: 5 }) });
+  setStatus('Done.');
+  await loadReport();
+  await loadHistory();
+}
+
+loadReport();
+loadHistory();
+</script>
+</body>
+</html>
