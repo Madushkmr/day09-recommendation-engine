@@ -1,0 +1,121 @@
+product_id,name,category,subcategory,price_tier,price
+1,Headphones Item 1,Electronics,Headphones,budget,15.43
+2,Headphones Item 2,Electronics,Headphones,mid,42.96
+3,Headphones Item 3,Electronics,Headphones,mid,94.61
+4,Cameras Item 4,Electronics,Cameras,mid,35.55
+5,Cameras Item 5,Electronics,Cameras,budget,12.2
+6,Headphones Item 6,Electronics,Headphones,budget,17.69
+7,Headphones Item 7,Electronics,Headphones,mid,117.71
+8,Smart Home Item 8,Electronics,Smart Home,premium,339.39
+9,Headphones Item 9,Electronics,Headphones,budget,14.15
+10,Laptops Item 10,Electronics,Laptops,premium,436.96
+11,Laptops Item 11,Electronics,Laptops,budget,13.66
+12,Headphones Item 12,Electronics,Headphones,mid,96.98
+13,Cameras Item 13,Electronics,Cameras,budget,32.99
+14,Smart Home Item 14,Electronics,Smart Home,premium,132.2
+15,Smart Home Item 15,Electronics,Smart Home,mid,112.62
+16,Smart Home Item 16,Electronics,Smart Home,budget,21.48
+17,Laptops Item 17,Electronics,Laptops,budget,14.66
+18,Cameras Item 18,Electronics,Cameras,premium,499.06
+19,Cameras Item 19,Electronics,Cameras,budget,9.27
+20,Cameras Item 20,Electronics,Cameras,mid,85.65
+21,Smart Home Item 21,Electronics,Smart Home,premium,393.87
+22,Smart Home Item 22,Electronics,Smart Home,mid,59.95
+23,Headphones Item 23,Electronics,Headphones,premium,310.22
+24,Laptops Item 24,Electronics,Laptops,mid,88.15
+25,Furniture Item 25,Home,Furniture,budget,28.59
+26,Kitchen Item 26,Home,Kitchen,mid,44.51
+27,Decor Item 27,Home,Decor,budget,14.5
+28,Bedding Item 28,Home,Bedding,premium,167.79
+29,Bedding Item 29,Home,Bedding,premium,350.51
+30,Furniture Item 30,Home,Furniture,premium,390.92
+31,Bedding Item 31,Home,Bedding,premium,316.68
+32,Kitchen Item 32,Home,Kitchen,budget,9.73
+33,Furniture Item 33,Home,Furniture,budget,27.11
+34,Kitchen Item 34,Home,Kitchen,premium,374.21
+35,Furniture Item 35,Home,Furniture,mid,110.0
+36,Furniture Item 36,Home,Furniture,mid,51.18
+37,Bedding Item 37,Home,Bedding,budget,19.1
+38,Kitchen Item 38,Home,Kitchen,budget,27.66
+39,Furniture Item 39,Home,Furniture,budget,20.11
+40,Furniture Item 40,Home,Furniture,premium,445.27
+41,Kitchen Item 41,Home,Kitchen,budget,34.98
+42,Furniture Item 42,Home,Furniture,budget,21.11
+43,Kitchen Item 43,Home,Kitchen,budget,8.06
+44,Bedding Item 44,Home,Bedding,budget,26.81
+45,Bedding Item 45,Home,Bedding,budget,16.01
+46,Kitchen Item 46,Home,Kitchen,mid,84.66
+47,Furniture Item 47,Home,Furniture,budget,21.71
+48,Kitchen Item 48,Home,Kitchen,mid,45.19
+49,Womenswear Item 49,Apparel,Womenswear,mid,41.97
+50,Footwear Item 50,Apparel,Footwear,premium,210.7
+51,Accessories Item 51,Apparel,Accessories,budget,25.43
+52,Menswear Item 52,Apparel,Menswear,budget,24.77
+53,Womenswear Item 53,Apparel,Womenswear,mid,64.67
+54,Womenswear Item 54,Apparel,Womenswear,budget,12.26
+55,Menswear Item 55,Apparel,Menswear,mid,114.2
+56,Womenswear Item 56,Apparel,Womenswear,budget,32.02
+57,Footwear Item 57,Apparel,Footwear,mid,52.31
+58,Footwear Item 58,Apparel,Footwear,mid,112.19
+59,Accessories Item 59,Apparel,Accessories,premium,169.71
+60,Footwear Item 60,Apparel,Footwear,budget,19.93
+61,Menswear Item 61,Apparel,Menswear,budget,31.84
+62,Footwear Item 62,Apparel,Footwear,mid,45.83
+63,Menswear Item 63,Apparel,Menswear,premium,159.06
+64,Accessories Item 64,Apparel,Accessories,premium,209.96
+65,Womenswear Item 65,Apparel,Womenswear,premium,129.42
+66,Footwear Item 66,Apparel,Footwear,mid,91.94
+67,Womenswear Item 67,Apparel,Womenswear,budget,29.26
+68,Accessories Item 68,Apparel,Accessories,budget,30.05
+69,Womenswear Item 69,Apparel,Womenswear,budget,25.82
+70,Menswear Item 70,Apparel,Menswear,premium,271.88
+71,Footwear Item 71,Apparel,Footwear,premium,187.86
+72,Footwear Item 72,Apparel,Footwear,budget,24.11
+73,Team Sports Item 73,Sports,Team Sports,mid,67.74
+74,Cycling Item 74,Sports,Cycling,budget,19.77
+75,Outdoor Item 75,Sports,Outdoor,budget,9.89
+76,Cycling Item 76,Sports,Cycling,mid,111.5
+77,Team Sports Item 77,Sports,Team Sports,budget,26.82
+78,Team Sports Item 78,Sports,Team Sports,mid,87.32
+79,Fitness Item 79,Sports,Fitness,budget,13.67
+80,Cycling Item 80,Sports,Cycling,mid,53.16
+81,Outdoor Item 81,Sports,Outdoor,mid,91.43
+82,Fitness Item 82,Sports,Fitness,premium,205.36
+83,Outdoor Item 83,Sports,Outdoor,budget,9.25
+84,Fitness Item 84,Sports,Fitness,mid,83.93
+85,Team Sports Item 85,Sports,Team Sports,mid,90.76
+86,Fitness Item 86,Sports,Fitness,mid,103.35
+87,Team Sports Item 87,Sports,Team Sports,budget,14.73
+88,Team Sports Item 88,Sports,Team Sports,mid,85.61
+89,Team Sports Item 89,Sports,Team Sports,mid,77.91
+90,Team Sports Item 90,Sports,Team Sports,premium,218.49
+91,Outdoor Item 91,Sports,Outdoor,premium,304.15
+92,Outdoor Item 92,Sports,Outdoor,budget,10.09
+93,Cycling Item 93,Sports,Cycling,premium,265.55
+94,Outdoor Item 94,Sports,Outdoor,mid,69.65
+95,Team Sports Item 95,Sports,Team Sports,budget,30.49
+96,Fitness Item 96,Sports,Fitness,premium,122.24
+97,Fragrance Item 97,Beauty,Fragrance,budget,18.53
+98,Haircare Item 98,Beauty,Haircare,mid,76.28
+99,Makeup Item 99,Beauty,Makeup,mid,113.16
+100,Skincare Item 100,Beauty,Skincare,premium,151.9
+101,Makeup Item 101,Beauty,Makeup,budget,20.47
+102,Haircare Item 102,Beauty,Haircare,mid,109.77
+103,Makeup Item 103,Beauty,Makeup,budget,10.21
+104,Fragrance Item 104,Beauty,Fragrance,budget,9.85
+105,Skincare Item 105,Beauty,Skincare,premium,177.91
+106,Haircare Item 106,Beauty,Haircare,mid,115.56
+107,Fragrance Item 107,Beauty,Fragrance,mid,86.62
+108,Skincare Item 108,Beauty,Skincare,mid,61.44
+109,Fragrance Item 109,Beauty,Fragrance,mid,66.9
+110,Haircare Item 110,Beauty,Haircare,budget,26.65
+111,Fragrance Item 111,Beauty,Fragrance,premium,493.86
+112,Skincare Item 112,Beauty,Skincare,budget,19.57
+113,Fragrance Item 113,Beauty,Fragrance,budget,19.34
+114,Fragrance Item 114,Beauty,Fragrance,mid,95.12
+115,Fragrance Item 115,Beauty,Fragrance,mid,100.84
+116,Fragrance Item 116,Beauty,Fragrance,budget,14.63
+117,Makeup Item 117,Beauty,Makeup,budget,20.55
+118,Skincare Item 118,Beauty,Skincare,mid,76.44
+119,Fragrance Item 119,Beauty,Fragrance,budget,31.77
+120,Skincare Item 120,Beauty,Skincare,mid,55.52
